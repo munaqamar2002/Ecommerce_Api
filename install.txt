@@ -1,0 +1,60 @@
+  1.install:
+
+  composer.json file:
+
+    "require": {
+        "hmsoft/laravel-cms": "dev-main@dev",
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "./laravel-cms",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+
+
+cmd:
+
+ composer require "hmsoft/laravel-cms:dev-main@dev" -W
+
+
+
+
+2.publish migrations:
+
+php artisan vendor:publish --tag=cms-migrations
+
+
+// 2fa migration
+php artisan migrate --path=database/migrations/add_2fa_columns_to_users_table.php  
+
+
+
+
+// install sanctum...
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+php artisan migrate
+
+ php artisan vendor:publish --tag=cms_two_fa_emailye
+
+
+
+ //categories
+
+php artisan vendor:publish --tag=cms-categories-migrations
+php artisan migrate --path=database/migrations/create_cms_categories_tables.php  
+
+
+php artisan vendor:publish --tag=cms-brands-migrations
+php artisan migrate --path=database/migrations/create_cms_brands_tables.php  
+
+
+php artisan vendor:publish --tag=cms-attributes-migrations
+php artisan migrate --path=database/migrations/create_cms_attributes_tables.php  
+
+
+
+ php artisan vendor:publish --tag=cms-config   

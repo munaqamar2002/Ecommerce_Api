@@ -1,0 +1,64 @@
+<?php
+
+namespace HMsoft\Cms\Models\Legal;
+
+use HMsoft\Cms\Models\GeneralModel;
+use HMsoft\Cms\Models\Legal\LegalTranslation;
+use HMsoft\Cms\Traits\Media\HasCmsMedia;
+use HMsoft\Cms\Traits\Features\HasFeatures;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Legal extends GeneralModel
+{
+
+    use  HasCmsMedia, HasFeatures;
+
+    /**
+     * Table Name In Database.
+     */
+    protected $table = "legals";
+
+    /**
+     * The attributes that aren't mass assignable.
+     *
+     * @var array<string>|bool
+     */
+    protected $guarded = ['id'];
+
+    protected array $cmsMediaFields = ['image'];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'publish_at' => 'datetime',
+        ];
+    }
+
+    public function getMorphClass()
+    {
+        return 'legal';
+    }
+
+    /**
+     * Get all of the translations for the Sector
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function translations(): HasMany
+    {
+        return $this->hasMany(LegalTranslation::class, 'legal_id');
+    }
+
+    public function translation()
+    {
+        return $this->hasOne(LegalTranslation::class, 'legal_id')
+            ->where('locale', app()->getLocale());
+    }
+}
